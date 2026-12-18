@@ -7,6 +7,9 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 
 class CedulaValidatorTest {
 
+    private final CedulaValidator validator =
+            new CedulaValidator();
+
     @Test
     void shouldRejectIdentificationWithInvalidLength() {
         CedulaValidator validator = new CedulaValidator();
@@ -26,5 +29,15 @@ class CedulaValidatorTest {
         CedulaValidator validator = new CedulaValidator();
 
         assertFalse(validator.isValid(null));
+    }
+
+    @Test
+    void shouldRejectIdentificationWithProvinceCodeAbove24() {
+        assertFalse(validator.isValid("9910034065"));
+    }
+
+    @Test
+    void shouldRejectIdentificationWithProvinceCodeZero() {
+        assertFalse(validator.isValid("0010034065"));
     }
 }
