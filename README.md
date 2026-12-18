@@ -1,6 +1,6 @@
 # Ecuadorian ID Validator
 
-![Java](https://img.shields.io/badge/Java-21-orange)
+![Java](https://img.shields.io/badge/Java-25-orange)
 ![Gradle](https://img.shields.io/badge/Gradle-9.9.4-02303A)
 ![JUnit](https://img.shields.io/badge/JUnit-6-25A162)
 ![Coverage](https://img.shields.io/badge/Coverage-100%25-brightgreen)
