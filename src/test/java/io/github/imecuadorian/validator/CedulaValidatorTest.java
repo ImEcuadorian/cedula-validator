@@ -13,4 +13,11 @@ class CedulaValidatorTest {
 
         assertFalse(validator.isValid("123"));
     }
+
+    @Test
+    void shouldRejectIdentificationWithNonNumericCharacters() {
+        CedulaValidator validator = new CedulaValidator();
+
+        assertFalse(validator.isValid("171003406A"));
+    }
 }
