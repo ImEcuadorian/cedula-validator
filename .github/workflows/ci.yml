@@ -9,10 +9,15 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
-  build-and-test:
-    name: Build and Unit Tests
+  quality-gate:
+    name: Build, Test and Coverage
     runs-on: ubuntu-latest
+    timeout-minutes: 10
 
     steps:
       - name: Checkout repository
@@ -30,10 +35,10 @@ jobs:
       - name: Grant execution permission
         run: chmod +x gradlew
 
-      - name: Build and run tests
-        run: ./gradlew clean build
+      - name: Build and verify quality gate
+        run: ./gradlew clean build --no-daemon
 
-      - name: Upload test reports
+      - name: Upload unit test reports
         if: always()
         uses: actions/upload-artifact@v4
         with:
@@ -41,3 +46,12 @@ jobs:
           path: |
             build/reports/tests/test/
             build/test-results/test/
+          retention-days: 14
+
+      - name: Upload JaCoCo coverage reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: jacoco-coverage-reports
+          path: build/reports/jacoco/test/
+          retention-days: 14
