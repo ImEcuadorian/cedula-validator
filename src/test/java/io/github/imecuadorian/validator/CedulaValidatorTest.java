@@ -4,6 +4,7 @@ package io.github.imecuadorian.validator;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class CedulaValidatorTest {
 
@@ -39,5 +40,10 @@ class CedulaValidatorTest {
     @Test
     void shouldRejectIdentificationWithProvinceCodeZero() {
         assertFalse(validator.isValid("0010034065"));
+    }
+
+    @Test
+    void shouldAcceptIdentificationWithSpecialProvinceCode() {
+        assertTrue(validator.isValid("3010034065"));
     }
 }

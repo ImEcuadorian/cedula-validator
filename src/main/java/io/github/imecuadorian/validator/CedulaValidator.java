@@ -7,6 +7,7 @@ public class CedulaValidator {
     private static final int IDENTIFICATION_LENGTH = 10;
     private static final int MIN_PROVINCE_CODE = 1;
     private static final int MAX_PROVINCE_CODE = 24;
+    private static final int SPECIAL_PROVINCE_CODE = 30;
 
     private static final Pattern NUMERIC_PATTERN =
             Pattern.compile("[0-9]+");
@@ -27,7 +28,8 @@ public class CedulaValidator {
                 identification.substring(0, 2)
         );
 
-        return provinceCode >= MIN_PROVINCE_CODE
-                && provinceCode <= MAX_PROVINCE_CODE;
+        return (provinceCode >= MIN_PROVINCE_CODE
+                && provinceCode <= MAX_PROVINCE_CODE)
+                || provinceCode == SPECIAL_PROVINCE_CODE;
     }
 }
