@@ -20,4 +20,11 @@ class CedulaValidatorTest {
 
         assertFalse(validator.isValid("171003406A"));
     }
+
+    @Test
+    void shouldRejectNullIdentification() {
+        CedulaValidator validator = new CedulaValidator();
+
+        assertFalse(validator.isValid(null));
+    }
 }

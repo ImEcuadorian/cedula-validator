@@ -10,7 +10,8 @@ public class CedulaValidator {
             Pattern.compile("[0-9]+");
 
     public boolean isValid(String identification) {
-        return identification.length() == IDENTIFICATION_LENGTH
+        return identification != null
+                && identification.length() == IDENTIFICATION_LENGTH
                 && NUMERIC_PATTERN.matcher(identification).matches();
     }
 }
