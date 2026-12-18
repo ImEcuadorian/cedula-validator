@@ -44,11 +44,21 @@ class CedulaValidatorTest {
 
     @Test
     void shouldAcceptIdentificationWithSpecialProvinceCode() {
-        assertTrue(validator.isValid("3010034065"));
+        assertTrue(validator.isValid("3010034068"));
     }
 
     @Test
     void shouldRejectIdentificationWithInvalidThirdDigit() {
         assertFalse(validator.isValid("1760034065"));
+    }
+
+    @Test
+    void shouldAcceptIdentificationWithValidCheckDigit() {
+        assertTrue(validator.isValid("1710034065"));
+    }
+
+    @Test
+    void shouldRejectIdentificationWithInvalidCheckDigit() {
+        assertFalse(validator.isValid("1710034064"));
     }
 }
